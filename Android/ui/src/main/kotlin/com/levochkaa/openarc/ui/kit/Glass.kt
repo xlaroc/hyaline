@@ -115,6 +115,12 @@ class GlassBackdrop(context: Context) : FrameLayout(context) {
     /** Draws the page's part of the backdrop, scaled, into a canvas the size of this view; false when it cannot. */
     var pagePicture: ((Canvas) -> Boolean)? = null
     var allowNode = true
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidate()
+            invalidateGlass()
+        }
 
     private val node = RenderNode("backdrop")
     private val surfaces = mutableSetOf<GlassView>()

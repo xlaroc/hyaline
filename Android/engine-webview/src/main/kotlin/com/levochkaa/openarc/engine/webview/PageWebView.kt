@@ -38,6 +38,7 @@ internal class PageWebView(context: Context, private val events: Events) : WebVi
     init {
         // The browser draws the pull itself.
         overScrollMode = View.OVER_SCROLL_NEVER
+        setLayerType(View.LAYER_TYPE_HARDWARE, null)
     }
 
     val pageScroll get() = PageScroll(scrollY, computeVerticalScrollRange(), computeVerticalScrollExtent(), isTouching)

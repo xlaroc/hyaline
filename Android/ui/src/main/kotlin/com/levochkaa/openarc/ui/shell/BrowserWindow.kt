@@ -145,7 +145,7 @@ class BrowserWindow(
     internal var isHome = false
         private set
     internal val showsWebPage: Boolean get() = stage.showsPage
-    private val isWebViewEngine by lazy { workspace.engine.versionName.startsWith("Android WebView") }
+    private val isWebViewEngine: Boolean = workspace.engine.javaClass.name.contains("webview", ignoreCase = true)
     internal val isNight: Boolean get() = activity.isNight
 
     /** The tab whose web page is in front. */
@@ -494,7 +494,7 @@ class BrowserWindow(
         logo.isVisible = false
         val isHidden = isHome || swipes.isActive || flights.hidesPage || isSwitching
         stage.visibility = if (isHidden) View.INVISIBLE else View.VISIBLE
-        view.content.allowNode = !(isWebViewEngine && !isHidden && showsWebPage)
+        view.content.allowNode = true
     }
 
     private fun fadeLogo() {}
