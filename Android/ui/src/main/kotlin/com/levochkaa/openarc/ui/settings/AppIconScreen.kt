@@ -52,7 +52,7 @@ class AppIcons(private val context: Context) {
             .associateBy { it.key }
     }
 
-    val all: List<Icon> = TITLES.keys.mapNotNull(found::get)
+    val all: List<Icon> = (CUSTOM_TITLES.keys + TITLES.keys).mapNotNull(found::get)
 
     val current: Icon? get() = found[chosen] ?: all.firstOrNull { isEnabled(it) } ?: all.firstOrNull()
 
@@ -61,7 +61,7 @@ class AppIcons(private val context: Context) {
         else -> packages.getComponentEnabledSetting(icon.name) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
     }
 
-    fun title(icon: Icon): String = context.getString(TITLES.getValue(icon.key))
+    fun title(icon: Icon): String = CUSTOM_TITLES[icon.key] ?: context.getString(TITLES.getValue(icon.key))
 
     /**
      * The launcher gets it once the app is off the screen: the system closes a window that was opened from the icon that
@@ -93,6 +93,11 @@ class AppIcons(private val context: Context) {
 
         private const val CHOSEN = "chosen"
 
+        val CUSTOM_TITLES = linkedMapOf(
+            "Hyaline" to "hyaline",
+            "HyalineDark" to "dark hyaline",
+        )
+
         val TITLES = linkedMapOf(
             "Original" to R.string.oa_original,
             "Candy" to R.string.oa_candy,
@@ -102,6 +107,8 @@ class AppIcons(private val context: Context) {
             "Sticker" to R.string.oa_sticker,
             "Monochrome" to R.string.oa_monochrome,
             "HologramMonochrome" to R.string.oa_hologram_monochrome,
+            "HyalineLight" to R.string.oa_hyaline_light,
+            "HyalineDark" to R.string.oa_hyaline_dark,
         )
     }
 }

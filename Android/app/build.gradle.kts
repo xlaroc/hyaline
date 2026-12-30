@@ -3,7 +3,7 @@ plugins { alias(libs.plugins.android.application) }
 android {
     namespace = "com.levochkaa.openarc"
     defaultConfig {
-        applicationId = "com.levochkaa.openarc"
+        applicationId = "com.xlaroc.hyaline"
         targetSdk = 37
         versionCode = providers.gradleProperty("openarc.versionCode").get().toInt()
         versionName = providers.gradleProperty("openarc.versionName").get()

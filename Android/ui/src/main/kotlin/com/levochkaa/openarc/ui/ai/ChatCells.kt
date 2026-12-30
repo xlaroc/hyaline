@@ -232,7 +232,7 @@ internal class CopyButton(context: Context) : FrameLayout(context) {
 
 internal fun copy(context: Context, text: String) {
     context.getSystemService(android.content.ClipboardManager::class.java)
-        .setPrimaryClip(android.content.ClipData.newPlainText("OpenArc", text))
+        .setPrimaryClip(android.content.ClipData.newPlainText("hyaline", text))
 }
 
 internal fun Context.smallButton(title: CharSequence, onClick: () -> Unit) = text(TextStyle.FOOTNOTE, title) { ChatColors.MUTED }.apply {

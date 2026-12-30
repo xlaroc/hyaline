@@ -134,7 +134,7 @@ class SettingsScreen(context: Context, private val shell: Shell) : SettingsList(
             }
         }
         if (updates.isEnabled) section("updates") { updates() }
-        section("about", footer = "OpenArc ${Support.version(context)}") { about() }
+        section("about", footer = "hyaline ${Support.version(context)}") { about() }
     }
 
     private fun MutableList<ListRow>.passwords() {
@@ -150,7 +150,7 @@ class SettingsScreen(context: Context, private val shell: Shell) : SettingsList(
 
     private fun MutableList<ListRow>.system() {
         if (DefaultBrowser.isAvailable(context)) {
-            page("defaultBrowser", R.string.oa_default_browser, "safari.fill", palette.blue, "OpenArc".takeIf { DefaultBrowser.isDefault(context) }) {
+            page("defaultBrowser", R.string.oa_default_browser, "safari.fill", palette.blue, "hyaline".takeIf { DefaultBrowser.isDefault(context) }) {
                 DefaultBrowser.ask(context) { reload() }
             }
         }
@@ -252,14 +252,14 @@ class SettingsScreen(context: Context, private val shell: Shell) : SettingsList(
                 listOf(
                     AppLinks.OPEN_APP to context.getString(R.string.oa_native_app),
                     AppLinks.ASK to context.getString(R.string.oa_browser_site_setting_ask),
-                    AppLinks.STAY to "OpenArc",
+                    AppLinks.STAY to "hyaline",
                 ),
                 AppLinks.of(settings.appLinks.value),
             ) { settings.appLinks.value = it.id },
         )
         page(
             "downloadApp", R.string.oa_download_with, "arrow.down.circle.fill", palette.green,
-            DownloadApps(context).chosen(settings.downloadApp.value)?.name ?: "OpenArc",
+            DownloadApps(context).chosen(settings.downloadApp.value)?.name ?: "hyaline",
         ) { push(downloadApps(context, settings)) }
         act("clearWebsiteData", R.string.oa_clear_browsing_data, "eraser.fill", palette.red) { ClearDataScreen.show(context, shell) }
         add(
@@ -396,7 +396,7 @@ internal fun downloadApps(context: Context, settings: Settings): ChoiceScreen {
         val others = apps.all().map { ChoiceScreen.Choice(it.id, it.name, it.part) }
         listOf(
             ChoiceScreen.Section(
-                listOf(ChoiceScreen.Choice(DownloadApps.OPENARC, "OpenArc")) + others,
+                listOf(ChoiceScreen.Choice(DownloadApps.OPENARC, "hyaline")) + others,
                 footer = this.context.getString(R.string.oa_download_managers_on_this_device_appear_here_they_get_a_files_address_bu),
             ),
         )

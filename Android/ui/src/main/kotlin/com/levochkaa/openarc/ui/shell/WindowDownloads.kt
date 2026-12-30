@@ -94,7 +94,7 @@ internal class WindowDownloads(private val window: BrowserWindow) {
                 if (intent == null) {
                     AlertAction(activity.getString(R.string.oa_downloads_confirm_download), AlertAction.Role.PREFERRED) { accept(download, answer) }
                 } else {
-                    AlertAction(activity.getString(R.string.oa_download_with_arg, "OpenArc")) { accept(download, answer) }
+                    AlertAction(activity.getString(R.string.oa_download_with_arg, "hyaline")) { accept(download, answer) }
                 },
                 // Instead of the file: the transfer is dropped.
                 download.linkUrl?.let { url ->

@@ -38,7 +38,7 @@ internal class Notice(val name: String, val html: String) {
             val body = page.substringAfter("<body>").substringBeforeLast("</body>")
             return body.split("<h2>").mapIndexed { index, part ->
                 val heading = if (index == 0) "</h1>" else "</h2>"
-                val name = if (index == 0) "OpenArc" else Html.fromHtml(part.substringBefore(heading), Html.FROM_HTML_MODE_COMPACT).toString()
+                val name = if (index == 0) "hyaline" else Html.fromHtml(part.substringBefore(heading), Html.FROM_HTML_MODE_COMPACT).toString()
                 Notice(name.trim(), part.substringAfter(heading))
             }
         }

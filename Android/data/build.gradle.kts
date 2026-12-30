@@ -21,6 +21,13 @@ abstract class WriteStrings @Inject constructor(private val exec: ExecOperations
     @TaskAction
     fun write() {
         exec.exec { commandLine("python3", script.get().asFile.path, "--out", output.get().asFile.path) }
+        val stringTags = Regex("""(<string\b[^>]*>)(.*?)(</string>)""", RegexOption.DOT_MATCHES_ALL)
+        output.get().asFile.walkTopDown().filter { it.isFile && it.extension == "xml" }.forEach { file ->
+            val updated = stringTags.replace(file.readText()) { match ->
+                match.groupValues[1] + match.groupValues[2].replace("OpenArc", "hyaline") + match.groupValues[3]
+            }
+            file.writeText(updated)
+        }
     }
 }
 

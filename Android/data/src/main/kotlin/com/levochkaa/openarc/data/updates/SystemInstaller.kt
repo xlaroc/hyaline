@@ -133,7 +133,7 @@ class UpdatedReceiver : BroadcastReceiver() {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).run { "$versionName ($longVersionCode)" }
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
-            .setContentTitle("OpenArc")
+            .setContentTitle("hyaline")
             .setContentText(context.getString(R.string.oa_browser_whats_new_card_title, version))
             .setContentIntent(PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE))
             .setPriority(NotificationCompat.PRIORITY_HIGH)

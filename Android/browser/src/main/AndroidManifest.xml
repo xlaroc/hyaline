@@ -37,7 +37,8 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
-        android:label="OpenArc"
+        android:label="hyaline"
+        android:icon="@mipmap/app_icon_hyaline_light"
         android:localeConfig="@xml/locales"
         android:resizeableActivity="true"
         android:supportsRtl="true"
@@ -116,8 +117,32 @@
         </activity>
         <!-- The icons to choose from in Settings (ui's AppIcons). Exactly one is enabled at a time. -->
         <activity-alias
-            android:name="com.levochkaa.openarc.AppIconOriginal"
+            android:name="com.levochkaa.openarc.AppIconHyaline"
             android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_hyaline_light"
+            android:targetActivity="com.levochkaa.openarc.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.levochkaa.openarc.AppIconHyalineDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/app_icon_hyaline_dark"
+            android:targetActivity="com.levochkaa.openarc.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.levochkaa.openarc.AppIconOriginal"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_original"
             android:targetActivity="com.levochkaa.openarc.MainActivity">
