@@ -145,6 +145,7 @@ class BrowserWindow(
     internal var isHome = false
         private set
     internal val showsWebPage: Boolean get() = stage.showsPage
+    private val isWebViewEngine by lazy { workspace.engine.versionName.startsWith("Android WebView") }
     internal val isNight: Boolean get() = activity.isNight
 
     /** The tab whose web page is in front. */
@@ -181,10 +182,13 @@ class BrowserWindow(
             activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         }
         view = if (folds == null) WindowView(activity) else WindowView(activity, folds)
-        backdrop = View(activity).apply { background = AppBackdrop() }
+        backdrop = View(activity).apply { background = AppBackdrop(activity) }
         behind = CardLayer(activity)
         shade = black()
-        logo = HomeLogo(activity).apply { checkId = "browser.homeLogo" }
+        logo = HomeLogo(activity).apply {
+            checkId = "browser.homeLogo"
+            isVisible = false
+        }
         stage = PageStage(activity, workspace.engine.view)
         cards = CardLayer(activity)
         veil = black()
@@ -487,16 +491,13 @@ class BrowserWindow(
     internal fun updateBackdrop() {
         val isSwitching = switching.isOpen && switching.landingId == null
         backdrop.isVisible = isHome || swipes.isActive || flights.isActive
-        logo.isVisible = isHome && !swipes.isActive
+        logo.isVisible = false
         val isHidden = isHome || swipes.isActive || flights.hidesPage || isSwitching
         stage.visibility = if (isHidden) View.INVISIBLE else View.VISIBLE
+        view.content.allowNode = !(isWebViewEngine && !isHidden && showsWebPage)
     }
 
-    private fun fadeLogo() {
-        val target = if (mode == Mode.BROWSING) 1f else 0f
-        val from = logo.alpha
-        animate(if (target == 0f) 0.15f else 0.25f) { logo.alpha = from + (target - from) * it }
-    }
+    private fun fadeLogo() {}
 
     private val restoring = Runnable {
         if (!workspace.state.value.isReady) showsRestoring = true

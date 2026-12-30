@@ -51,6 +51,7 @@ import com.levochkaa.openarc.ui.shell.DownloadToasts
 import com.levochkaa.openarc.ui.system.DefaultBrowser
 import com.levochkaa.openarc.ui.system.Notifications
 import com.levochkaa.openarc.ui.system.PasswordManager
+import com.levochkaa.openarc.ui.switcher.CustomWallpaper
 import com.levochkaa.openarc.ui.system.Review
 
 class SettingsScreen(context: Context, private val shell: Shell) : SettingsList(context) {
@@ -156,6 +157,29 @@ class SettingsScreen(context: Context, private val shell: Shell) : SettingsList(
         if (AppIcons(context).all.size > 1) {
             act("appIcon", R.string.oa_change_app_icon, "app.badge.fill", palette.blue) { AppIconScreen.show(context) }
         }
+        val hasWallpaper = CustomWallpaper.exists(context)
+        add(
+            ListRow.Item(
+                "wallpaper",
+                "Wallpaper",
+                value = if (hasWallpaper) "Custom" else "Default",
+                symbol = "sparkles",
+                tile = palette.purple,
+                accessory = ListRow.Accessory.CHEVRON,
+            ) { row ->
+                if (!hasWallpaper) {
+                    CustomWallpaper.pick(context) { reload(animated = false) }
+                } else {
+                    showMenu(
+                        row,
+                        listOf(
+                            MenuItem("Choose Photo") { CustomWallpaper.pick(context) { reload(animated = false) } },
+                            MenuItem("Use Default") { CustomWallpaper.clear(context) { reload(animated = false) } },
+                        ),
+                    )
+                }
+            },
+        )
         val widgets = HomeScreenWidgets.all(context)
         if (widgets.isNotEmpty()) {
             act("addToHomeScreen", R.string.oa_add_to_home_screen, "apps.iphone", palette.purple) { row ->

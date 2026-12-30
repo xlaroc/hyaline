@@ -137,7 +137,7 @@ class TabSwitcher(context: Context, private val shell: Shell, private val thumbn
     private val scratch2 = Pose()
 
     init {
-        background = AppBackdrop()
+        background = AppBackdrop(context, isBlurred = true)
         isFocusable = true
         // The page under the cards gives its focus up at once, also after a tap.
         isFocusableInTouchMode = true

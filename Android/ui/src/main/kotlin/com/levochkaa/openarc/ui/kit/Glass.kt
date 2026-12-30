@@ -114,6 +114,7 @@ enum class GlassLevel {
 class GlassBackdrop(context: Context) : FrameLayout(context) {
     /** Draws the page's part of the backdrop, scaled, into a canvas the size of this view; false when it cannot. */
     var pagePicture: ((Canvas) -> Boolean)? = null
+    var allowNode = true
 
     private val node = RenderNode("backdrop")
     private val surfaces = mutableSetOf<GlassView>()
@@ -131,7 +132,7 @@ class GlassBackdrop(context: Context) : FrameLayout(context) {
     fun invalidateGlass() = surfaces.forEach { it.invalidate() }
 
     override fun dispatchDraw(canvas: Canvas) {
-        if (surfaces.isEmpty() || isDrawingPicture || !canvas.isHardwareAccelerated) {
+        if (!allowNode || GlassLevel.current == GlassLevel.SOLID || surfaces.isEmpty() || isDrawingPicture || !canvas.isHardwareAccelerated) {
             super.dispatchDraw(canvas)
             return
         }
@@ -304,7 +305,7 @@ class GlassView(context: Context) : FrameLayout(context) {
         val late = min((1 - clarity) / FADE, 1f)
         var isClear = false
         val blurred = source != null && source.isAttachedToWindow && when {
-            level == GlassLevel.SOLID -> false
+            level == GlassLevel.SOLID || !source.allowNode -> false
             level != GlassLevel.PICTURE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canvas.isHardwareAccelerated ->
                 drawNode(canvas, source, level == GlassLevel.LENS).also { isClear = it }
             else -> drawPicture(canvas, source, paneAlpha * late)
